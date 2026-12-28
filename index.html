@@ -45,7 +45,7 @@ header.solid{background:#0a171bf2}
 .logo b{display:block;font-size:17px;line-height:1.2;letter-spacing:.02em;white-space:nowrap}.logo small{display:block;font-size:13px;line-height:1.35;color:var(--grey);white-space:nowrap}
 nav{display:flex;gap:26px}nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0;border-bottom:2px solid #0000}nav a:hover,nav a.on{color:var(--gold);border-color:var(--gold)}
 #menu{display:none}
-@media(max-width:1020px){
+@media(max-width:1120px){
  #menu{display:grid;place-items:center;width:46px;height:46px;border:0;background:none;cursor:pointer}#menu svg{width:26px}
  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0a171bf7;padding:8px var(--gut) 24px}nav.open{display:flex}nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:18px}
 }
@@ -153,6 +153,23 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:1px sol
 .bad{border-color:#ff8a75}.err{display:block;color:#ffa595;font-size:14px;font-weight:500;margin-top:5px}.err:empty{display:none}
 @media(max-width:860px){.quote,form{grid-template-columns:minmax(0,1fr)}}
 
+/* estimator */
+[hidden]{display:none!important}
+.est{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.est h3{font-size:22px;margin-bottom:14px}.est form+h3,.est .part+.part{margin-top:34px}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;grid-column:1/-1;border:0;padding:0;margin:0}
+.kinds label,.fin label{position:relative;cursor:pointer}.kinds input,.fin input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;margin:0}
+.kinds span,.fin span{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border:1px solid #a9a598;border-radius:12px;background:#f7f4ee;font-weight:600;font-size:15px;line-height:1.25}.kinds svg{width:26px;flex:none;color:var(--gold)}
+.kinds input:checked+span,.fin input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}.kinds input:checked+span svg{color:#7fd0d6}.kinds input:focus-visible+span,.fin input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
+.fin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:0;padding:0;margin:0;grid-column:1/-1}.fin legend,.kinds legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}.fin span{justify-content:center;min-height:50px}
+.stone input:not([type=radio]),.stone select,.stone textarea{background:#fff;border-color:#a9a598;color:var(--ink);color-scheme:light}.stone .err{color:#a5301a}.stone .bad{border-color:#a5301a}
+.result{position:sticky;top:90px;background:var(--black);color:#fff;border-radius:22px;padding:clamp(20px,2.6vw,32px);--grey:#b4c1c3;--gold:#7fd0d6;--line:#23393f}
+#e-draw{display:block;width:100%;height:auto;margin-bottom:10px}#e-draw text{fill:#dfe9ea;font:600 15px Manrope,sans-serif;text-anchor:middle}
+.price{font-size:clamp(28px,3.1vw,42px);font-weight:700;line-height:1.12;letter-spacing:-.025em;margin:4px 0 8px}.result>p{font-size:15px}
+.wa{margin:20px 0 16px;background:#e7f7dc;color:#16241a;border-radius:4px 16px 16px 16px;padding:14px 16px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.stone .result .btn{width:100%;background:#25d366;border-color:#25d366;color:#07210f}.stone .result .btn:hover{background:#4be084}.result .btn svg{width:22px}
+@media(max-width:900px){.est{grid-template-columns:minmax(0,1fr)}.result{position:static}}@media(max-width:520px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.est form{grid-template-columns:repeat(2,minmax(0,1fr))}.est form>label.f{grid-column:1/-1}.fin span{padding:8px 6px;font-size:14px}}
+
 /* scope */
 .scope{columns:2;column-gap:clamp(32px,6vw,90px)}.scope section{break-inside:avoid;padding-bottom:36px}.scope h3{padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #7fd0d680;font-size:22px}.scope .ticks{font-weight:400;color:#d7e1e2}
 @media(max-width:760px){.scope{columns:1}}
@@ -194,8 +211,8 @@ dialog.small{width:min(600px,calc(100vw - 24px))}dialog::backdrop{background:#06
  <a class="logo" href="#home" aria-label="Amahle Constructions, home">
   <svg viewBox="0 0 116 80" fill="none" stroke="#7fd0d6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 76h110M22 76V40l13-8v44M42 76V17L58 6M74 76V17L58 6M94 76V40l-13-8v44"/><path d="M29 47v18M49 26v38M66 34v30M87 47v18" opacity=".8"/><path d="M58 4v74" stroke="#fff"/></svg>
   <span><b>Amahle Constructions</b><small>Build. Design. Transform.</small></span></a>
- <nav id="nav"><a href="#home">Home</a><a href="#tour">3D tour</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
- <a class="btn sm" href="#contact">Get a quote <span>→</span></a>
+ <nav id="nav"><a href="#home">Home</a><a href="#tour">3D tour</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#estimate">Estimate</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+ <a class="btn sm" href="#estimate">Get a price <span>→</span></a>
  <button id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </header>
 
@@ -250,6 +267,36 @@ dialog.small{width:min(600px,calc(100vw - 24px))}dialog::backdrop{background:#06
  <p class="note"><svg><use href="#info"/></svg><span><b>In your website:</b> these are replaced with your completed work. Every project has its own page with name, location, category, description, gallery and before-and-after photographs. Nothing fictional is ever shown as a real job.</span></p>
 </div></section>
 
+<section class="band stone" id="estimate"><div class="in">
+ <div class="head"><h2>Estimate the price and book a site visit</h2><p>Enter the size of the job, choose where it is and pick a time. The whole request goes to the team on WhatsApp.</p></div>
+ <div class="est">
+  <form id="e" novalidate>
+   <fieldset class="kinds"><legend>What are you building?</legend></fieldset>
+   <label for="e-len">Length (m)<input id="e-len" type="number" inputmode="decimal" min="1" max="200" step="0.1" value="12" required><span class="err"></span></label>
+   <label for="e-wid"><span id="e-widl">Width (m)</span><input id="e-wid" type="number" inputmode="decimal" min="0.5" max="200" step="0.1" value="9" required><span class="err"></span></label>
+   <label for="e-flo" id="e-flol">Floors<select id="e-flo"><option value="1">1 floor</option><option value="2" selected>2 floors</option><option value="3">3 floors</option></select></label>
+   <fieldset class="fin"><legend>Finish</legend></fieldset>
+   <h3 class="w" style="margin:18px 0 0">Your site visit</h3>
+   <label class="f" for="e-name">Full name<input id="e-name" autocomplete="name" required><span class="err"></span></label>
+   <label class="f" for="e-phone">Phone number<input id="e-phone" type="tel" autocomplete="tel" required><span class="err"></span></label>
+   <label class="f" for="e-sub">Suburb<input id="e-sub" list="e-subs" placeholder="For example, Umhlanga" required><span class="err"></span></label><datalist id="e-subs"></datalist>
+   <label class="f" for="e-str">Street address (optional)<input id="e-str" autocomplete="street-address"></label>
+   <label class="f" for="e-date">Preferred date<input id="e-date" type="date" required><span class="err"></span></label>
+   <label class="f" for="e-time">Preferred time<select id="e-time"><option>Morning, 8:00 to 11:00</option><option>Midday, 11:00 to 14:00</option><option>Afternoon, 14:00 to 17:00</option></select></label>
+   <label class="w" for="e-note">Anything we should know? (optional)<textarea id="e-note" maxlength="400" style="min-height:90px"></textarea></label>
+  </form>
+  <div class="result">
+   <svg id="e-draw" viewBox="0 0 440 250" role="img" aria-label="Drawing of the project at the size entered"></svg>
+   <div aria-live="polite"><p id="e-area"></p><div class="price" id="e-price"></div></div>
+   <p>Based on sample rates, for demonstration only. The final price is confirmed after a site visit.</p>
+   <div class="wa" id="e-msg"></div>
+   <a class="btn" id="e-send" target="_blank" rel="noopener" href="#estimate"></a>
+   <p id="e-status" role="status" style="margin-top:12px">Opens WhatsApp with the message above ready to send. This website stores nothing.</p>
+  </div>
+ </div>
+ <p class="note"><svg><use href="#info"/></svg><span><b>In your website:</b> the estimator uses your own rates per square metre, your services and the areas you cover. Every request reaches your WhatsApp in the same tidy format, with a map link, so you can group site visits by suburb and arrive knowing the size of the job. A shared calendar or a dashboard of all requests can be added later.</span></p>
+</div></section>
+
 <section class="about" id="about"><img src="img/pool.jpg" alt="" loading="lazy"><div class="in">
  <h2>We don’t just build structures. We build legacies.</h2>
  <p>Amahle Constructions brings architecture, engineering and craftsmanship together under one roof. We plan carefully, build honestly and stay answerable for the result long after the keys are handed over.</p>
@@ -300,7 +347,7 @@ const I = {
  home: 'M5 23 24 7l19 16M11 19v22h26V19M20 41V28h8v13', office: 'M12 42V7h17v35M29 18h9v24M6 42h36M18 14h5M18 21h5M18 28h5M18 35h5M33 25h1M33 32h1',
  hat: 'M6 34h36v5H6zM10 34v-6a14 14 0 0 1 28 0v6M19 15v10M29 15v10M20 13h8', plan: 'M6 8h36v32H6zM6 22h14V8M20 28v12M30 22h12M30 22v8M20 22h3', clip: 'M12 9h24v33H12zM18 6h12v7H18zM19 22h11M19 29h11M19 36h6',
  land: 'M5 41h38M9 41V20l9-6v27M18 41V24h12v17M30 41V14l9 6v21M23 30h2M23 36h2', cube: 'M24 5 41 14v20L24 43 7 34V14zM7 14l17 9 17-9M24 23v20', shield: 'M24 5l16 6v12c0 10-7 17-16 20C15 40 8 33 8 23V11zM17 24l5 5 9-10',
- chat: 'M7 9h34v24H22l-9 8v-8H7zM15 18h18M15 25h11', eye: 'M20 7a13 13 0 1 0 0 26 13 13 0 0 0 0-26zM30 30l12 12', gem: 'M14 8h20l9 12-19 21L5 20zM5 20h38M18 20l6 21 6-21', clock: 'M24 5a19 19 0 1 0 0 38 19 19 0 0 0 0-38zM24 13v12l8 5', mail: 'M6 11h36v27H6zM6 13l18 14 18-14'
+ chat: 'M7 9h34v24H22l-9 8v-8H7zM15 18h18M15 25h11', eye: 'M20 7a13 13 0 1 0 0 26 13 13 0 0 0 0-26zM30 30l12 12', gem: 'M14 8h20l9 12-19 21L5 20zM5 20h38M18 20l6 21 6-21', clock: 'M24 5a19 19 0 1 0 0 38 19 19 0 0 0 0-38zM24 13v12l8 5', calc: 'M11 5h26v38H11zM17 11h14v8H17zM17 26h2M24 26h1M30 26h1M17 32h2M24 32h1M30 32h1M17 37h2M24 37h7', wall: 'M5 12h38v24H5zM5 20h38M5 28h38M18 12v8M31 12v8M12 20v8M25 20v8M37 20v8M18 28v8M31 28v8', tiles: 'M24 9 44 20 24 31 4 20zM14 14.500l20 11M34 14.500l-20 11M4 27l20 11 20-11', ext: 'M5 22 18 10l13 12M9 20v21h18V20M27 26h16v15H27M35 30v7M31.500 33.500h7', mail: 'M6 11h36v27H6zM6 13l18 14 18-14'
 };
 const services = [
  ['Residential construction','home','house-day','Modern homes planned around how you live, from first foundation to final finish.','New homes, second storeys and complete turnkey builds.'],
@@ -318,7 +365,7 @@ const stages = [['Empty land','The site is surveyed, tested and prepared.'],['Fo
 const cuts = [0,.14,.28,.5,.67,.88,1];
 
 $('#strip').innerHTML = [['home','Residential construction'],['office','Commercial construction'],['hat','Renovations and extensions'],['plan','Architectural design'],['clip','Project management']].map(([i,t]) => `<a href="#services">${ic(I[i])}${t}</a>`).join('');
-$('#toc').innerHTML = [['cube','#tour','A house visitors can explore','Rotate it, switch day to night, cut it open, step inside.'],['hat','#build','A build that grows as you scroll','Six stages from bare land to finished home.'],['eye','#projects','A project portfolio','Galleries, locations and before-and-after comparisons.'],['mail','#contact','Quote requests to your inbox','A full enquiry form plus WhatsApp.'],['clip','#included','The full list of what you get','Pages, features, search visibility and next steps.']].map(([i,h,t,p]) => `<li>${ic(I[i])}<div><a href="${h}">${t}</a><p>${p}</p></div></li>`).join('');
+$('#toc').innerHTML = [['cube','#tour','A house visitors can explore','Rotate it, switch day to night, cut it open, step inside.'],['hat','#build','A build that grows as you scroll','Six stages from bare land to finished home.'],['eye','#projects','A project portfolio','Galleries, locations and before-and-after comparisons.'],['calc','#estimate','A price estimator that books site visits','Location, dimensions and a preferred time, sent to your WhatsApp.'],['mail','#contact','Quote requests to your inbox','A full enquiry form for bigger projects.'],['clip','#included','The full list of what you get','Pages, features, search visibility and next steps.']].map(([i,h,t,p]) => `<li>${ic(I[i])}<div><a href="${h}">${t}</a><p>${p}</p></div></li>`).join('');
 $('#cards').innerHTML = services.map((s,i) => `<article class="card"><div class="pic"><img src="img/${s[2]}.jpg" alt="" loading="lazy" width="1600" height="900"></div><div><h3>${s[0]}</h3><p>${s[3]}</p><button class="link" data-s="${i}" aria-label="Learn more about ${s[0].toLowerCase()}">Learn more <span>→</span></button></div></article>`).join('');
 $('#grid').innerHTML = projects.map((p,i) => `<button class="proj" data-p="${i}"><i class="tag" style="font-style:normal">Demonstration project</i><img src="img/${p.i[0]}.jpg" alt="${p.n}" loading="lazy"><span><b>${p.n}</b><small>${p.c}, ${p.p}</small></span></button>`).join('');
 $('#commit').innerHTML = ['Quality workmanship on every trade','Innovative construction methods','Reliable project delivery','Client satisfaction from brief to handover','Professional project management'].map(t => `<li>${tick}${t}</li>`).join('');
@@ -327,10 +374,10 @@ $('#steps').innerHTML = stages.map((s,i) => `<button data-i="${i}" aria-label="S
 $('#scope').innerHTML = [
  ['Pages',['Home, services, projects, about and contact','A separate page for each service and each project','Your logo, brand colours, photographs and wording']],
  ['3D and cinematic experience',['Blueprint-to-building intro with orbiting camera','Detailed 3D house: rotate, zoom, day and night, cutaway, rooms','Scroll-controlled construction sequence','Cinematic video shots where film works better than live 3D']],
- ['Enquiries and leads',['Quotation form delivered to your email or CRM','Validation and spam protection','WhatsApp button with your number','Click-to-call and Google Maps']],
+ ['Enquiries and leads',['Quotation form delivered to your email or CRM','Validation and spam protection','Price estimator with your rates, sent to your WhatsApp','Site visit requests with location, dimensions and preferred time','WhatsApp button with your number','Click-to-call and Google Maps']],
  ['Being found on Google',['Page titles and descriptions for South African construction searches','Local SEO for the areas you serve','Search-friendly project pages','Google Analytics or an equivalent']],
  ['Speed and reliability',['Works on phone, tablet and desktop','Large 3D files load only when needed','A lighter version for phones, and for visitors who prefer less motion','Secure hosting with SSL','Navigation, forms, 3D and performance tested before launch']],
- ['What I will need from you',['Logo files and preferred contact details','Photographs of completed projects, with locations','A short company history and your list of services','Architect’s drawings or 3D files, if you have them','Any real figures you want shown, such as years in business']]
+ ['What I will need from you',['Logo files and preferred contact details','Photographs of completed projects, with locations','A short company history and your list of services','Architect’s drawings or 3D files, if you have them','Your rates per square metre and the areas you cover','Any real figures you want shown, such as years in business']]
 ].map(([h,l]) => `<section><h3>${h}</h3><ul class="ticks">${l.map(t => `<li>${tick}${t}</li>`).join('')}</ul></section>`).join('');
 $('#next').innerHTML = [['Your feedback','Tell me what you like and what you would change in this demo.'],['Content and design','You send logo, photographs and details. I prepare the design.'],['Build and test','I build the full site and you review it on your own devices.'],['Launch','We connect your domain and go live, with analytics running.']].map(([t,p]) => `<li><h3>${t}</h3><p>${p}</p></li>`).join('');
 
@@ -353,7 +400,7 @@ document.addEventListener('click', e => {
 const slide = d => { const t = body.querySelector('.track'); if (!t) return; const n = t.children.length, i = Math.round(t.scrollLeft / t.clientWidth); t.scrollTo({ left: ((i + d + n) % n) * t.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
 dlg.addEventListener('keydown', e => { if (e.target.type === 'range') return; if (e.key === 'ArrowRight') { e.preventDefault(); slide(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); slide(-1); } });
 dlg.addEventListener('input', e => { if (e.target.type === 'range') e.target.parentElement.style.setProperty('--x', e.target.value + '%'); });
-const wa = () => open(`<div class="dlg"><h2 id="dt">WhatsApp, one tap away</h2><p>In your finished website this button opens a WhatsApp chat with your company’s number and a ready-typed greeting such as “Hello, I would like a quote for a building project.”</p><p>It stays in the corner of every page, on phones and computers.</p></div>`, 1);
+const wa = () => open(`<div class="dlg"><h2 id="dt">WhatsApp, one tap away</h2><p>In your finished website this button opens a WhatsApp chat with your company’s number and a ready-typed greeting such as “Hello, I would like a quote for a building project.”</p><p>It stays in the corner of every page, on phones and computers.</p><div class="row"><a class="btn" href="#estimate" data-close>Try it with the price estimator <span>→</span></a></div></div>`, 1);
 $('#wa').innerHTML = $('#wa2 svg').outerHTML; $('#wa').onclick = $('#wa2').onclick = wa;
 
 /* quote form */
@@ -364,11 +411,67 @@ f.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filte
  open(`<div class="dlg"><h2 id="dt">This is the email you would receive</h2><p>Nothing has been sent, because this is a demo. In your website, this arrives in your inbox moments after a visitor presses the button.</p><dl class="mail"><dt>Subject</dt><dd>New quote request</dd></dl></div>`, 1);
  const dl = body.querySelector('.mail'); for (const el of fields) { const a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = el.name; b.textContent = el.value.trim(); dl.append(a, b); } f.reset(); });
 
+/* price estimator and site visit request */
+const WHATSAPP = '27832374414';                       // number that receives requests, with country code and no plus sign
+const RATES = [                                       // sample rand per square metre: replace with the company's own
+ { n: 'New home', i: 'home', rate: 9500, floors: 1 }, { n: 'Extension', i: 'ext', rate: 10500, floors: 1 }, { n: 'Renovation', i: 'hat', rate: 5500, floors: 1 },
+ { n: 'Commercial', i: 'office', rate: 11500, floors: 1 }, { n: 'Paving', i: 'tiles', rate: 450 }, { n: 'Boundary wall', i: 'wall', rate: 1200, wall: 1 }];
+const FINISH = [['Standard', 1], ['Premium', 1.3], ['Luxury', 1.7]], LOW = .9, HIGH = 1.15;
+const SUBURBS = 'Amanzimtoti,Berea,Bluff,Chatsworth,Durban Central,Durban North,Glenwood,Hillcrest,Inanda,Isipingo,Kloof,KwaMashu,La Lucia,Morningside,Newlands,Ntuzuma,Phoenix,Pinetown,Queensburgh,Tongaat,Umhlanga,Umlazi,Verulam,Westville,Yellowwood Park';
+const ef = $('#e'), E = i => $('#e-' + i);
+ef.querySelector('.kinds').insertAdjacentHTML('beforeend', RATES.map((k, i) => `<label><input type="radio" name="kind" id="e-k${i}" value="${i}"${i ? '' : ' checked'}><span>${ic(I[k.i])}${k.n}</span></label>`).join(''));
+ef.querySelector('.fin').insertAdjacentHTML('beforeend', FINISH.map((k, i) => `<label><input type="radio" name="fin" id="e-f${i}" value="${i}"${i ? '' : ' checked'}><span>${k[0]}</span></label>`).join(''));
+E('subs').innerHTML = SUBURBS.split(',').map(x => `<option value="${x}">`).join('');
+E('send').innerHTML = $('#wa2 svg').outerHTML + 'Send on WhatsApp';
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, tmr = new Date(); tmr.setDate(tmr.getDate() + 1); E('date').min = iso(tmr);
+const rand = n => 'R' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'), num = n => String(Math.round(n * 10) / 10);
+let kindWas = 0;
+function est() {
+ const k = RATES[+ef.elements.kind.value], ok = el => { const v = +el.value; return el.value !== '' && v >= +el.min && v <= +el.max; };
+ const l = +E('len').value, w = +E('wid').value, f = k.floors ? +E('flo').value : 1, fin = FINISH[+ef.elements.fin.value], good = ok(E('len')) && ok(E('wid')), m2 = l * w * f;
+ const step = m2 * k.rate > 2e5 ? 10000 : 500, at = q => Math.max(step, Math.round(m2 * k.rate * fin[1] * q / step) * step);
+ return { k, l, w, f, fin, good, m2, lo: at(LOW), hi: at(HIGH) };
+}
+function message(e) {
+ const v = i => E(i).value.trim(), d = v('date') && new Date(v('date') + 'T12:00'), place = [v('str'), v('sub')].filter(Boolean).join(', ');
+ return ['*Site visit request*', '', '*Name:* ' + (v('name') || '…'), '*Phone:* ' + (v('phone') || '…'), '*Location:* ' + (place || '…'),
+  ...(v('sub') ? ['*Map:* https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place + ', KwaZulu-Natal').replace(/%20/g, '+').replace(/%2C/g, ',')] : []), '',
+  '*Project:* ' + e.k.n + ', ' + e.fin[0].toLowerCase() + ' finish',
+  '*Size:* ' + (e.good ? num(e.l) + ' m ' + (e.k.wall ? 'long' : '') + ' x ' + num(e.w) + ' m' + (e.k.wall ? ' high' : '') + (e.k.floors ? ', ' + e.f + (e.f > 1 ? ' floors' : ' floor') : '') + ' (' + num(e.m2) + ' m²)' : '…').replace('  ', ' '),
+  '*Estimate:* ' + (e.good ? rand(e.lo) + ' to ' + rand(e.hi) + ' (sample rates)' : '…'), '',
+  '*Preferred visit:* ' + (d && !isNaN(d) ? d.toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + v('time').toLowerCase() : '…'),
+  ...(v('note') ? ['*Notes:* ' + v('note')] : []), '', 'Sent from the Amahle Constructions website demo'].join('\n');
+}
+function draw(e) {                                    // a to-scale block of what was entered
+ const X = e.l, Z = e.k.wall ? .25 : e.w, Y = e.k.wall ? e.w : e.k.floors ? e.f * 3.2 : Math.max(.12, Math.max(e.l, e.w) * .02), c = .866, q = .5;
+ const s = Math.min(330 / ((X + Z) * c), 170 / ((X + Z) * q + Y)), ox = 220 - (X - Z) * c * s / 2, oy = 28 + Y * s;
+ const P = (x, y, z) => [(ox + (x - z) * c * s).toFixed(1), (oy + (x + z) * q * s - y * s).toFixed(1)], poly = (pts, fill) => `<path d="M${pts.map(p => p.join(' ')).join('L')}Z" fill="${fill}" stroke="#7fd0d6" stroke-width="1.5" stroke-linejoin="round"/>`;
+ let o = poly([P(0, 0, Z), P(X, 0, Z), P(X, Y, Z), P(0, Y, Z)], '#1d3f47') + poly([P(X, 0, 0), P(X, 0, Z), P(X, Y, Z), P(X, Y, 0)], '#142e35') + poly([P(0, Y, 0), P(X, Y, 0), P(X, Y, Z), P(0, Y, Z)], '#e9e4db');
+ if (e.k.floors) for (let i = 0; i < e.f; i++) { const y = i * 3.2, n = Math.max(1, Math.min(7, Math.round(X / 3))), m = Math.max(1, Math.min(6, Math.round(Z / 3)));
+  for (let j = 0; j < n; j++) o += `<path d="M${[P((j + .22) * X / n, y + .7, Z), P((j + .78) * X / n, y + .7, Z), P((j + .78) * X / n, y + 2.5, Z), P((j + .22) * X / n, y + 2.5, Z)].map(p => p.join(' ')).join('L')}Z" fill="#ffd9ad"/>`;
+  for (let j = 0; j < m; j++) o += `<path d="M${[P(X, y + .7, (j + .22) * Z / m), P(X, y + .7, (j + .78) * Z / m), P(X, y + 2.5, (j + .78) * Z / m), P(X, y + 2.5, (j + .22) * Z / m)].map(p => p.join(' ')).join('L')}Z" fill="#c99d72"/>`; }
+ const a = P(X / 2, 0, Z), b = e.k.wall ? P(X, Y / 2, 0) : P(X, 0, Z / 2);
+ E('draw').innerHTML = o + `<text x="${Math.max(40, a[0] - 26)}" y="${Math.min(244, +a[1] + 26)}">${num(e.l)} m</text><text x="${Math.min(404, +b[0] + 30)}" y="${Math.min(244, +b[1] + (e.k.wall ? 5 : 22))}">${num(e.w)} m</text>`;
+}
+function showEst() {
+ const e = est(), i = +ef.elements.kind.value;
+ if (RATES[kindWas].wall !== e.k.wall) { E('wid').value = e.k.wall ? 2.1 : 9; if (e.k.wall) E('len').value = 20; kindWas = i; return showEst(); } kindWas = i;
+ E('widl').textContent = e.k.wall ? 'Height (m)' : 'Width (m)'; E('flol').hidden = !e.k.floors;
+ E('price').textContent = e.good ? rand(e.lo) + ' to ' + rand(e.hi) : 'Enter the size'; E('area').textContent = e.good ? `${e.k.n}, ${num(e.m2)} m² at about ${rand(Math.round(e.k.rate * e.fin[1]))} per m²` : 'Length and width are needed for a price.';
+ if (e.good) draw(e); const m = message(e); E('msg').innerHTML = ''; E('msg').textContent = m.replace(/\*(.+?)\*/g, '$1'); E('send').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
+}
+const needs = ['len', 'wid', 'name', 'phone', 'sub', 'date'].map(E);
+const checkE = el => { if (!check(el)) return false; let m = ''; if (el.type === 'number' && !(+el.value >= +el.min && +el.value <= +el.max)) m = `Enter a number from ${el.min} to ${el.max}.`; if (el.type === 'date' && el.value < el.min) m = 'Choose a date from tomorrow onwards.'; if (m) { el.classList.add('bad'); el.setAttribute('aria-invalid', true); el.nextElementSibling.textContent = m; } return !m; };
+needs.forEach(el => { el.nextElementSibling.id = el.id + '-err'; el.setAttribute('aria-describedby', el.id + '-err'); });
+ef.addEventListener('input', e => { if (e.target.classList.contains('bad')) checkE(e.target); showEst(); }); ef.addEventListener('change', showEst); ef.addEventListener('submit', e => e.preventDefault());
+E('send').addEventListener('click', ev => { showEst(); const bad = needs.filter(el => !checkE(el)); if (bad.length) { ev.preventDefault(); E('status').textContent = 'Please complete the highlighted fields first.'; bad[0].focus(); return; } E('status').textContent = 'WhatsApp should now be open. Press send there to finish your request.'; });
+showEst();
+
 /* header, menu, card tilt */
 const nav = $('#nav'), menu = $('#menu'); menu.onclick = () => menu.setAttribute('aria-expanded', nav.classList.toggle('open')); nav.onclick = () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); };
 if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) document.querySelectorAll('.card').forEach(c => { c.onpointermove = e => { const r = c.getBoundingClientRect(); c.style.transform = `rotateY(${((e.clientX - r.left) / r.width - .5) * 7}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 7}deg) translateZ(12px)`; }; c.onpointerleave = () => c.style.transform = ''; });
 const links = [...nav.children], secs = links.map(a => $(a.getAttribute('href')));
-let tick2 = 0; const onScroll = () => { tick2 = 0; const y = scrollY; $('#top').classList.toggle('solid', y > innerHeight * .75); $('#wa').classList.toggle('show', y > innerHeight * .9 && !['#tour','#build'].some(q => { const b = $(q).getBoundingClientRect(); return b.top < innerHeight - 90 && b.bottom > innerHeight - 90; })); let k = 0; secs.forEach((s,i) => { if (s.getBoundingClientRect().top < innerHeight * .45) k = i; }); links.forEach((a,i) => a.classList.toggle('on', i === k)); buildUI(); window.onStage?.(); };
+let tick2 = 0; const onScroll = () => { tick2 = 0; const y = scrollY; $('#top').classList.toggle('solid', y > innerHeight * .75); $('#wa').classList.toggle('show', y > innerHeight * .9 && !['#tour','#build','#estimate'].some(q => { const b = $(q).getBoundingClientRect(); return b.top < innerHeight - 90 && b.bottom > innerHeight - 90; })); let k = 0; secs.forEach((s,i) => { if (s.getBoundingClientRect().top < innerHeight * .45) k = i; }); links.forEach((a,i) => a.classList.toggle('on', i === k)); buildUI(); window.onStage?.(); };
 let stageNow = -1; window.buildP = 0;
 function buildUI() { const r = $('#build').getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight) * 1.06)); window.buildP = p; let i = 0; while (i < 5 && p >= cuts[i+1]) i++; [...$('#steps').children].forEach((b,j) => { b.firstElementChild.style.setProperty('--p', Math.min(1, Math.max(0, (p - cuts[j]) / (cuts[j+1] - cuts[j])))); b.classList.toggle('on', j === i); }); if (i !== stageNow) { stageNow = i; $('#sn').textContent = `Stage ${i+1} of 6`; $('#st').textContent = stages[i][0]; $('#sd').textContent = stages[i][1]; } }
 $('#steps').onclick = e => { const b = e.target.closest('button'); if (!b) return; const s = $('#build'), i = +b.dataset.i; scrollTo({ top: s.offsetTop + (i < 5 ? lerpCut(i) : 1) / 1.06 * (s.offsetHeight - innerHeight) }); };
