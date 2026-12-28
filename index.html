@@ -524,8 +524,9 @@ try {
   if (vis === 'build') { const p = window.buildP, n = p > .88 ? (p - .88) / .12 : 0; if (Math.abs(h.S.night - n) > .004) h.S.night = n; h.build(p); h.applyLight(); buildCam(p); }
  };
  document.addEventListener('visibilitychange', window.onStage);
- const intro = () => { document.body.classList.add('intro'); h.intro(() => document.body.classList.remove('intro')); };
- $('#skip').onclick = () => { document.body.classList.remove('intro'); h.finish(); };
+ let limit = 0; const skip = () => { clearTimeout(limit); document.body.classList.remove('intro'); h.finish(); };
+ const intro = () => { document.body.classList.add('intro'); clearTimeout(limit); limit = setTimeout(skip, 11000); h.intro(() => { clearTimeout(limit); document.body.classList.remove('intro'); }); };   // never keep a slow device waiting
+ $('#skip').onclick = skip;
  $('#replay').onclick = () => { scrollTo({ top: 0, behavior: 'instant' }); requestAnimationFrame(() => requestAnimationFrame(intro)); };
  h.render();                                         // warm everything up first, so the film never stutters on its opening frames
  cv.classList.add('on');
