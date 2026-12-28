@@ -194,6 +194,15 @@ dialog.small{width:min(600px,calc(100vw - 24px))}dialog::backdrop{background:#06
 @media(max-width:760px){
  .hero{justify-content:flex-end;padding-bottom:96px}.hero h1{max-width:none}.hero::before{background:linear-gradient(0deg,#0a171b 6%,#0a171bd9 40%,#0a171b00 68%)}.hero p{margin:14px 0 20px}.hint,#skip{right:auto;left:var(--gut);bottom:28px}.hero .btn{padding:0 20px}
 }
+@media(max-width:560px){#views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}#views button{padding:0 2px;font-size:13.5px;line-height:1.15}}
+@media(max-width:380px){.hero h1{font-size:34px}.panel{padding:8px}.panel .seg:last-child{gap:2px}.panel .seg:last-child button{padding:0 9px;font-size:14px}.panel .seg:last-child .ic{padding:0;width:40px;min-width:0;flex:0 0 40px}}
+/* phones held sideways */
+@media(max-height:520px) and (min-width:561px){
+ .hero{min-height:0;height:calc(100svh - 60px);padding-top:76px;padding-bottom:16px;justify-content:center}.hero h1{font-size:34px}.hero p{font-size:15px;margin:10px 0 14px;max-width:26em}.hero .btn{min-height:44px}.hint{bottom:16px;left:auto;right:var(--gut)}
+ .tour3d{min-height:0;padding:84px var(--gut) 10px}.tour3d h2{font-size:22px}.tour3d .top p{display:none}.panel{padding:6px 10px;gap:2px;flex-wrap:nowrap}.seg{width:auto;flex:0 1 auto}.seg:last-child{flex:none}.seg button{padding:0 11px;font-size:14px}.seg .ic{padding:0}
+ .pin{min-height:0;padding:84px var(--gut) 10px}.pin h2{font-size:24px}.now h3{font-size:19px}.now p{min-height:0;font-size:14px}.steps span{display:none}
+}
+input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;text-align:left}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
