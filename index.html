@@ -421,7 +421,10 @@ f.addEventListener('submit', e => { e.preventDefault(); const bad = fields.filte
  const dl = body.querySelector('.mail'); for (const el of fields) { const a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = el.name; b.textContent = el.value.trim(); dl.append(a, b); } f.reset(); });
 
 /* price estimator and site visit request */
-const WHATSAPP = '27832374414';                       // number that receives requests, with country code and no plus sign
+const LINK = new URLSearchParams(location.search), toNum = (LINK.get('to') || '').replace(/\D/g, '').replace(/^0/, '27');
+const WHATSAPP = /^27\d{9}$/.test(toNum) ? toNum : '27832374414';   // receives requests; a link ending ?to=0821234567&for=Company+Name sends them to that company instead
+const forName = (LINK.get('for') || '').replace(/[^\p{L}\p{N} &'().-]/gu, '').trim().slice(0, 45);
+if (forName) $('.ribbon').textContent = `Website demo prepared for ${forName}. Projects, places and text are samples.`;
 const RATES = [                                       // sample rand per square metre: replace with the company's own
  { n: 'New home', i: 'home', rate: 9500, floors: 1 }, { n: 'Extension', i: 'ext', rate: 10500, floors: 1 }, { n: 'Renovation', i: 'hat', rate: 5500, floors: 1 },
  { n: 'Commercial', i: 'office', rate: 11500, floors: 1 }, { n: 'Paving', i: 'tiles', rate: 450 }, { n: 'Boundary wall', i: 'wall', rate: 1200, wall: 1 }];
